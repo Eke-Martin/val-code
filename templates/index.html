@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Be My Valentine 💕</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+  <div class="hearts"></div>
+
+  <h1 class="bounce">❤️ Jessica ❤️</h1> <!-- Change to her name -->
+
+  <div class="container">
+    <h2>Will you be my Valentine? 💖</h2>
+
+    <!-- YES BUTTON: start music then show letter in iframe (no navigation = music keeps playing) -->
+    <a href="{{ url_for('love') }}" id="yesLink">
+      <button id="yesBtn">Yes 💕</button>
+    </a>
+
+    <button id="noBtn">No 😢</button>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+  <script>
+    (function () {
+      var musicUrl = "{{ url_for('static', filename='music/Chike-Forgive-(JustNaija.com).mp3') }}";
+      var letterUrl = "{{ url_for('love') }}";
+      var yesLink = document.getElementById("yesLink");
+      if (!yesLink) return;
+      yesLink.addEventListener("click", function (e) {
+        e.preventDefault();
+        var audio = new Audio(musicUrl);
+        audio.loop = true;
+        audio.addEventListener("error", function () {
+          var msg = document.createElement("p");
+          msg.style.cssText = "position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.8);color:#fff;padding:12px 20px;border-radius:8px;z-index:10000;font-size:14px;max-width:90%;text-align:center;";
+          msg.textContent = "Add your MP3 to static/music/Chike-Forgive-(JustNaija.com).mp3 to play music.";
+          document.body.appendChild(msg);
+          setTimeout(function () { msg.remove(); }, 8000);
+        });
+        audio.play().catch(function () {});
+        var overlay = document.createElement("div");
+        overlay.id = "letterOverlay";
+        overlay.style.cssText = "position:fixed;inset:0;z-index:9999;background:#ff758c;";
+        var iframe = document.createElement("iframe");
+        iframe.src = letterUrl;
+        iframe.style.cssText = "width:100%;height:100%;border:none;display:block;";
+        overlay.appendChild(iframe);
+        document.body.appendChild(overlay);
+      });
+    })();
+  </script>
+
+</body>
+
+</html>

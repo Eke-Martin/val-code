@@ -1,0 +1,82 @@
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(to right, #ff758c, #ff7eb3);
+  font-family: "Arial", sans-serif;
+  text-align: center;
+  color: white;
+  overflow: hidden;
+}
+
+.container {
+  margin-top: 100px;
+}
+
+button {
+  padding: 15px 30px;
+  margin: 20px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yesBtn {
+  background-color: #ff2e63;
+  color: white;
+}
+
+#noBtn {
+  background-color: white;
+  color: #ff2e63;
+  position: absolute;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+.letter {
+  margin: 100px auto;
+  width: 60%;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 30px;
+  border-radius: 20px;
+  font-size: 20px;
+}
+
+/* Bouncing Name Animation */
+.bounce {
+  animation: bounce 1.5s infinite;
+  margin-top: 40px;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* Floating Hearts */
+.hearts::before,
+.hearts::after {
+  content: "💖 💕 💗 💓 💘";
+  font-size: 24px;
+  position: absolute;
+  width: 100%;
+  animation: float 10s linear infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(100vh);
+  }
+  100% {
+    transform: translateY(-10vh);
+  }
+}
