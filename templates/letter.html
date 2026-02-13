@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>My Love 💖</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <div class="hearts"></div>
+
+    <h1 class="bounce">❤️ Jessica ❤️</h1>
+
+    <div class="letter">
+      <h2>My Love,</h2>
+      <p>
+        From the first day you walked into my life, you brought light, peace and happiness. Every
+        moment with you feels special. I'm grateful for your love, your smile, and your beautiful
+        heart. Thank you for saying YES to being my Valentine. I love you endlessly. 💕
+      </p>
+      <p>Forever yours ❤️</p>
+    </div>
+
+    <audio id="letterMusic" autoplay loop>
+      <source
+        src="{{ url_for('static', filename='music/Chike-Forgive-(JustNaija.com).mp3') }}"
+        type="audio/mpeg"
+      />
+    </audio>
+
+    <script>
+      (function () {
+        var audio = document.getElementById("letterMusic");
+
+        if (!audio) return;
+
+        var played = false;
+
+        function playMusic() {
+          if (played) return;
+
+          var p = audio.play();
+
+          if (p && p.then) {
+            p.then(function () {
+              played = true;
+            }).catch(function () {});
+          } else {
+            played = true;
+          }
+        }
+
+        playMusic();
+
+        document.body.addEventListener(
+          "click",
+          function startOnce() {
+            playMusic();
+            document.body.removeEventListener("click", startOnce);
+          },
+          { once: true }
+        );
+      })();
+    </script>
+  </body>
+</html>
