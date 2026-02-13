@@ -1,0 +1,3 @@
+{{ url_for('static', filename='style.css') }}
+
+{{ url_for('love') }}
